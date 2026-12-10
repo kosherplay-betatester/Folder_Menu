@@ -7,6 +7,20 @@ Explorer window.
 It does not hook or patch Explorer or the taskbar. A pinned shortcut simply runs
 `FolderMenu.exe "C:\Some\Folder"`, which shows a menu at the click position.
 
+## Install
+
+Download `FolderMenu-Setup-x.y.z.exe` from the
+[latest release](https://github.com/kosherplay-betatester/Folder_Menu/releases/latest)
+and run it. It installs for the current user only (no administrator rights),
+into `%LOCALAPPDATA%\Programs\FolderMenu`, and can start FolderMenu when you
+sign in. Uninstall from **Settings → Apps → Installed apps**.
+
+The installer is not code-signed, so Windows SmartScreen may show "Windows
+protected your PC": **More info → Run anyway**.
+
+Prefer no installer? The release also has a zip with just `FolderMenu.exe`;
+put it in any folder you can write to and double-click it.
+
 ## Status
 
 | Step | What | State |
@@ -29,6 +43,11 @@ build.bat
 
 Result: `bin\FolderMenu.exe` — one portable file, static CRT, no installer.
 `build.bat` first asks a running resident instance to quit, because it locks the exe.
+
+`make-installer.bat` builds the exe and then the installer
+(`dist\FolderMenu-Setup-<version>.exe`); it needs
+[Inno Setup 6](https://jrsoftware.org/isinfo.php). The version number comes from
+the exe's version resource (`res\FolderMenu.rc`).
 
 ## Use
 
