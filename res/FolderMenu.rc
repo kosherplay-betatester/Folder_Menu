@@ -1,0 +1,69 @@
+#pragma code_page(65001)
+
+#include <winver.h>
+#include <winuser.h>
+#include <commctrl.h>
+#include "resource.h"
+
+IDI_APP ICON "FolderMenu.ico"
+
+IDD_SETUP DIALOGEX 0, 0, 344, 356
+STYLE DS_SETFONT | DS_CENTER | WS_MINIMIZEBOX | WS_CAPTION | WS_SYSMENU | WS_POPUP
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "FolderMenu settings"
+FONT 9, "Segoe UI"
+BEGIN
+    GROUPBOX        "Folders in the menu", IDC_STATIC, 7, 7, 330, 112
+    CONTROL         "", IDC_FOLDERS, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_SHAREIMAGELISTS | WS_BORDER | WS_TABSTOP, 16, 20, 250, 74
+    DEFPUSHBUTTON   "Add folder…", IDC_ADD, 272, 20, 56, 15
+    PUSHBUTTON      "Remove", IDC_REMOVE, 272, 39, 56, 15
+    PUSHBUTTON      "Move up", IDC_UP, 272, 58, 56, 15
+    PUSHBUTTON      "Move down", IDC_DOWN, 272, 77, 56, 15
+    LTEXT           "One folder: the menu shows its contents. Several folders: each one is a submenu.", IDC_STATIC, 16, 101, 312, 8
+
+    GROUPBOX        "Taskbar buttons", IDC_STATIC, 7, 124, 330, 120
+    PUSHBUTTON      "Shortcut for the whole menu", IDC_CREATEALL, 16, 138, 112, 15
+    PUSHBUTTON      "Shortcut for the selected folder only", IDC_CREATE, 133, 138, 140, 15
+    LTEXT           "To pin one: right-click the shortcut → Show more options → Pin to taskbar.", IDC_STATIC, 16, 158, 312, 8
+    CONTROL         "", IDC_LIST, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_SHAREIMAGELISTS | WS_BORDER | WS_TABSTOP, 16, 170, 312, 48
+    PUSHBUTTON      "Change icon…", IDC_CHANGEICON, 16, 223, 62, 15
+    PUSHBUTTON      "Delete", IDC_DELETE, 83, 223, 50, 15
+    PUSHBUTTON      "Show in Explorer", IDC_REVEAL, 138, 223, 72, 15
+    LTEXT           "Choose the icon before you pin.", IDC_STATIC, 217, 226, 112, 8
+
+    GROUPBOX        "Options", IDC_STATIC, 7, 249, 330, 76
+    AUTOCHECKBOX    "Start FolderMenu when I sign in, so menus open instantly", IDC_LOGON, 16, 263, 300, 10
+    AUTOCHECKBOX    "Show the tray icon (click it to open the menu)", IDC_TRAY, 16, 277, 300, 10
+    AUTOCHECKBOX    "Show hidden files", IDC_HIDDEN, 16, 291, 92, 10
+    AUTOCHECKBOX    "Folders first", IDC_FOLDERSFIRST, 112, 291, 72, 10
+    AUTOCHECKBOX    "Show file extensions", IDC_EXTENSIONS, 188, 291, 110, 10
+    LTEXT           "Items per menu:", IDC_STATIC, 16, 307, 60, 8
+    EDITTEXT        IDC_MAXITEMS, 80, 305, 36, 13, ES_NUMBER | ES_AUTOHSCROLL
+
+    PUSHBUTTON      "Close", IDCANCEL, 287, 334, 50, 15
+END
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 0,2,0,0
+PRODUCTVERSION 0,2,0,0
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "FolderMenu"
+            VALUE "ProductName", "FolderMenu"
+            VALUE "FileVersion", "0.2.0.0"
+            VALUE "ProductVersion", "0.2.0.0"
+            VALUE "OriginalFilename", "FolderMenu.exe"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
